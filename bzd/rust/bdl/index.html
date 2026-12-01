@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -2029,7 +2029,7 @@
 <a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">user</span><span class="p">:</span><span class="w"> </span><span class="nc">component</span><span class="p">::</span><span class="n">ComponentHandle</span><span class="o">&lt;</span><span class="n">C</span><span class="p">::</span><span class="n">User</span><span class="o">&gt;</span><span class="p">,</span>
 <a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="p">}</span>
 </code></pre></div>
-<p>The component implementation provides the concrete struct and implements the trait. The runtime support crate <code>//rust/bdl/generator/impl/adapter:component</code> provides <code>Component</code>, <code>CompositionComponent</code>, <code>StaticComponent</code>, <code>ComponentHandle</code>, and the <code>Lifecycle</code> trait.</p>
+<p>The component implementation provides the concrete struct and implements the trait. The runtime support crate <code>//rust/bdl/generator/impl/adapter:component</code> provides <code>CompositionComponent</code>, <code>StaticComponent</code>, <code>ComponentHandle</code>, and the <code>Lifecycle</code> trait.</p>
 <p>A config dependency can default to an inline component instance:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>config:
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    tls: bzd.network.tls.Client = bzd.components.generic.network.tls.Error();
