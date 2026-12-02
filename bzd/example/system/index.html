@@ -1772,7 +1772,7 @@
 <p>This example shows how communication between two nodes can be modeled.</p>
 <h2 id="architecture">Architecture</h2>
 <script>
-    const redraw_1796154338717403010207561220303285 = async (selectObject) => {
+    const redraw_1796237861788811206337068274454826 = async (selectObject) => {
         const config = (selectObject)? selectObject.value : "apps";
         await loadScript("../../external/bzd_bdl+/diagram/library.output/library.umd.cjs");
         const bdls = [{
@@ -2296,8 +2296,8 @@
                     "shutdown": [],
                     "deps": [
                         "hpc.out",
-                        "hpc.executorProfiler",
-                        "hpc.core1"
+                        "hpc.core1",
+                        "hpc.executorProfiler"
                     ]
                 }
             },
@@ -2334,20 +2334,20 @@
         }
     ]
 }];
-        if (redraw_1796154338717403010207561220303285.bdlToSvg === undefined) {
-            redraw_1796154338717403010207561220303285.bdlToSvg = new BdlToSvg(bdls);
+        if (redraw_1796237861788811206337068274454826.bdlToSvg === undefined) {
+            redraw_1796237861788811206337068274454826.bdlToSvg = new BdlToSvg(bdls);
         }
-        const svg = await redraw_1796154338717403010207561220303285.bdlToSvg.render(config == "all");
-        document.getElementById("diagram_1796154338717403010207561220303285").innerHTML = svg;
+        const svg = await redraw_1796237861788811206337068274454826.bdlToSvg.render(config == "all");
+        document.getElementById("diagram_1796237861788811206337068274454826").innerHTML = svg;
     };
-    window.onload = redraw_1796154338717403010207561220303285;
+    window.onload = redraw_1796237861788811206337068274454826;
 </script>
-<p><select onchange="redraw_1796154338717403010207561220303285(this)">
+<p><select onchange="redraw_1796237861788811206337068274454826(this)">
 <br />
 <option value="all">All</option></p>
 <option value="apps" selected>Apps</option>
 <p></select></p>
-<div id="diagram_1796154338717403010207561220303285">Diagram Loading...</div>
+<div id="diagram_1796237861788811206337068274454826">Diagram Loading...</div>
 
 
 
