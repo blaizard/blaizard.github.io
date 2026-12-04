@@ -1986,7 +1986,7 @@ It is made to remove any dependency on the STL, but to provide a similar set of 
 efficient and safe manner.</p>
 <p>It features the following:</p>
 <ul>
-<li>No dynamic allocations. All storage is declared either at compile time or on the stack.</li>
+<li>No dynamic allocations in the provided containers. All their storage is declared either at compile time or on the stack.</li>
 <li>The core library is self-contained, with no reliance on third-party libraries, only on the freestanding C++ standard library.</li>
 <li>Flexible error handling model.</li>
 <li>Based on C++ coroutines.</li>
@@ -2126,7 +2126,7 @@ formatters and linters for YAML, JSON and Markdown are also available.</p>
 <li>All names avoid abbreviations.</li>
 </ul>
 <h2 id="memory-footprint">Memory Footprint</h2>
-<p>All classes offered by this library share the same objective: a fixed memory size. Their footprint or maximum size
+<p>All containers offered by this library share the same objective: a fixed memory size. Their footprint or maximum size
 is determined at compile time, ensuring no memory allocation at runtime, making this library ideal for any safety-critical application.</p>
 
 
