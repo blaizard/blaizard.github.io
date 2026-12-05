@@ -1827,58 +1827,36 @@
 <h1 id="jardinier2000">Jardinier2000</h1>
 <h2 id="software">Software</h2>
 <script>
-    const redraw_17964106440490944010446585941217224 = async (selectObject) => {
+    const redraw_17964958764772346007272019189326406 = async (selectObject) => {
         const config = (selectObject)? selectObject.value : "apps";
         await loadScript("../../external/bzd_bdl+/diagram/library.output/library.umd.cjs");
         const bdls = [{
     "target": "platform",
     "ios": {
-        "platform.board.ioLED": {
-            "out": {
-                "type": "sink",
+        "jardinier.lights": {
+            "pwmDuty0": {
+                "type": "source",
                 "connections": [
-                    "jardinier.led.led"
+                    "platform.board.pwm0.duty"
                 ],
-                "uid": "platform.board.ioLED.out",
-                "symbol": "const bzd.io.digital.State"
-            }
-        },
-        "platform.board.pwm0": {
-            "duty": {
-                "type": "sink",
+                "uid": "jardinier.lights.pwmDuty0",
+                "symbol": "Integer"
+            },
+            "pwmDuty1": {
+                "type": "source",
                 "connections": [
-                    "jardinier.lights.pwmDuty0"
+                    "platform.board.pwm1.duty"
                 ],
-                "uid": "platform.board.pwm0.duty",
-                "symbol": "const Integer"
-            }
-        },
-        "jardinier.led": {
+                "uid": "jardinier.lights.pwmDuty1",
+                "symbol": "Integer"
+            },
             "state": {
                 "type": "sink",
                 "connections": [
-                    "jardinier.controller.ledSate"
+                    "jardinier.controller.lightState"
                 ],
-                "uid": "jardinier.led.state",
-                "symbol": "const jardinier.LEDState"
-            },
-            "led": {
-                "type": "source",
-                "connections": [
-                    "platform.board.ioLED.out"
-                ],
-                "uid": "jardinier.led.led",
-                "symbol": "bzd.io.digital.State"
-            }
-        },
-        "platform.board.pwm1": {
-            "duty": {
-                "type": "sink",
-                "connections": [
-                    "jardinier.lights.pwmDuty1"
-                ],
-                "uid": "platform.board.pwm1.duty",
-                "symbol": "const Integer"
+                "uid": "jardinier.lights.state",
+                "symbol": "const jardinier.LightSate"
             }
         },
         "jardinier.controller": {
@@ -1907,30 +1885,62 @@
                 "symbol": "jardinier.LEDState"
             }
         },
-        "jardinier.lights": {
-            "pwmDuty0": {
-                "type": "source",
+        "platform.board.ioLED": {
+            "out": {
+                "type": "sink",
                 "connections": [
-                    "platform.board.pwm0.duty"
+                    "jardinier.led.led"
                 ],
-                "uid": "jardinier.lights.pwmDuty0",
-                "symbol": "Integer"
-            },
-            "pwmDuty1": {
-                "type": "source",
+                "uid": "platform.board.ioLED.out",
+                "symbol": "const bzd.io.digital.State"
+            }
+        },
+        "platform.board.pwm1": {
+            "duty": {
+                "type": "sink",
                 "connections": [
-                    "platform.board.pwm1.duty"
+                    "jardinier.lights.pwmDuty1"
                 ],
-                "uid": "jardinier.lights.pwmDuty1",
-                "symbol": "Integer"
-            },
+                "uid": "platform.board.pwm1.duty",
+                "symbol": "const Integer"
+            }
+        },
+        "platform.board.pwm0": {
+            "duty": {
+                "type": "sink",
+                "connections": [
+                    "jardinier.lights.pwmDuty0"
+                ],
+                "uid": "platform.board.pwm0.duty",
+                "symbol": "const Integer"
+            }
+        },
+        "platform.board.ioWater": {
+            "out": {
+                "type": "sink",
+                "connections": [
+                    "jardinier.water.pump"
+                ],
+                "uid": "platform.board.ioWater.out",
+                "symbol": "const bzd.io.digital.State"
+            }
+        },
+        "jardinier.led": {
             "state": {
                 "type": "sink",
                 "connections": [
-                    "jardinier.controller.lightState"
+                    "jardinier.controller.ledSate"
                 ],
-                "uid": "jardinier.lights.state",
-                "symbol": "const jardinier.LightSate"
+                "uid": "jardinier.led.state",
+                "symbol": "const jardinier.LEDState"
+            },
+            "led": {
+                "type": "source",
+                "connections": [
+                    "platform.board.ioLED.out"
+                ],
+                "uid": "jardinier.led.led",
+                "symbol": "bzd.io.digital.State"
             }
         },
         "jardinier.water": {
@@ -1950,28 +1960,55 @@
                 "uid": "jardinier.water.state",
                 "symbol": "const jardinier.WaterPumpState"
             }
-        },
-        "platform.board.ioWater": {
-            "out": {
-                "type": "sink",
-                "connections": [
-                    "jardinier.water.pump"
-                ],
-                "uid": "platform.board.ioWater.out",
-                "symbol": "const bzd.io.digital.State"
-            }
         }
     },
     "contexts": [
         {
             "registry": {
-                "platform.out": {
+                "platform.core1": {
                     "expression": {
-                        "name": "out",
-                        "fqn": "platform.out",
-                        "symbol": "bzd.components.std.Out",
+                        "name": "core1",
+                        "fqn": "platform.core1",
+                        "symbol": "bzd.components.esp32.Core",
                         "category": "component",
-                        "parameters": []
+                        "parameters": [
+                            {
+                                "name": "stackSize",
+                                "fqn": "bzd.components.esp32.Core.stackSize",
+                                "symbol": "bzd.StackSize",
+                                "category": "using",
+                                "parameters": [
+                                    {
+                                        "name": "value",
+                                        "symbol": "Any",
+                                        "category": "builtin",
+                                        "value": 16000
+                                    }
+                                ],
+                                "value": 16000
+                            },
+                            {
+                                "name": "name",
+                                "fqn": "bzd.components.esp32.Core.name",
+                                "symbol": "String",
+                                "category": "builtin",
+                                "value": "core[1]"
+                            },
+                            {
+                                "name": "cpu",
+                                "fqn": "bzd.components.esp32.Core.cpu",
+                                "symbol": "Integer",
+                                "category": "builtin",
+                                "value": 1
+                            },
+                            {
+                                "name": "priority",
+                                "fqn": "bzd.components.esp32.Core.priority",
+                                "symbol": "Integer",
+                                "category": "builtin",
+                                "value": 100
+                            }
+                        ]
                     },
                     "init": [],
                     "intra": [],
@@ -2028,50 +2065,13 @@
                     "shutdown": [],
                     "deps": []
                 },
-                "platform.core1": {
+                "platform.out": {
                     "expression": {
-                        "name": "core1",
-                        "fqn": "platform.core1",
-                        "symbol": "bzd.components.esp32.Core",
+                        "name": "out",
+                        "fqn": "platform.out",
+                        "symbol": "bzd.components.std.Out",
                         "category": "component",
-                        "parameters": [
-                            {
-                                "name": "stackSize",
-                                "fqn": "bzd.components.esp32.Core.stackSize",
-                                "symbol": "bzd.StackSize",
-                                "category": "using",
-                                "parameters": [
-                                    {
-                                        "name": "value",
-                                        "symbol": "Any",
-                                        "category": "builtin",
-                                        "value": 16000
-                                    }
-                                ],
-                                "value": 16000
-                            },
-                            {
-                                "name": "name",
-                                "fqn": "bzd.components.esp32.Core.name",
-                                "symbol": "String",
-                                "category": "builtin",
-                                "value": "core[1]"
-                            },
-                            {
-                                "name": "cpu",
-                                "fqn": "bzd.components.esp32.Core.cpu",
-                                "symbol": "Integer",
-                                "category": "builtin",
-                                "value": 1
-                            },
-                            {
-                                "name": "priority",
-                                "fqn": "bzd.components.esp32.Core.priority",
-                                "symbol": "Integer",
-                                "category": "builtin",
-                                "value": 100
-                            }
-                        ]
+                        "parameters": []
                     },
                     "init": [],
                     "intra": [],
@@ -2429,9 +2429,9 @@
                     "intra": [],
                     "shutdown": [],
                     "deps": [
-                        "platform.out",
+                        "platform.core1",
                         "platform.core0",
-                        "platform.core1"
+                        "platform.out"
                     ]
                 },
                 "jardinier.water": {
@@ -2654,20 +2654,20 @@
         }
     ]
 }];
-        if (redraw_17964106440490944010446585941217224.bdlToSvg === undefined) {
-            redraw_17964106440490944010446585941217224.bdlToSvg = new BdlToSvg(bdls);
+        if (redraw_17964958764772346007272019189326406.bdlToSvg === undefined) {
+            redraw_17964958764772346007272019189326406.bdlToSvg = new BdlToSvg(bdls);
         }
-        const svg = await redraw_17964106440490944010446585941217224.bdlToSvg.render(config == "all");
-        document.getElementById("diagram_17964106440490944010446585941217224").innerHTML = svg;
+        const svg = await redraw_17964958764772346007272019189326406.bdlToSvg.render(config == "all");
+        document.getElementById("diagram_17964958764772346007272019189326406").innerHTML = svg;
     };
-    window.onload = redraw_17964106440490944010446585941217224;
+    window.onload = redraw_17964958764772346007272019189326406;
 </script>
-<p><select onchange="redraw_17964106440490944010446585941217224(this)">
+<p><select onchange="redraw_17964958764772346007272019189326406(this)">
 <br />
 <option value="all">All</option></p>
 <option value="apps" selected>Apps</option>
 <p></select></p>
-<div id="diagram_17964106440490944010446585941217224">Diagram Loading...</div>
+<div id="diagram_17964958764772346007272019189326406">Diagram Loading...</div>
 
 <h3 id="program">Program</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>./tools/bazel<span class="w"> </span>run<span class="w"> </span>//apps/jardinier2000:jardinier2000.platform<span class="w"> </span>--config<span class="o">=</span>esp32s3<span class="w"> </span>--run_under<span class="o">=</span>@bzd_espressif//runner/esp32s3:uart<span class="w"> </span>--config<span class="o">=</span>prod
