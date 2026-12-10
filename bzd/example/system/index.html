@@ -1772,22 +1772,12 @@
 <p>This example shows how communication between two nodes can be modeled.</p>
 <h2 id="architecture">Architecture</h2>
 <script>
-    const redraw_17967591496633716023563366646936257 = async (selectObject) => {
+    const redraw_1796932470576990106547717392235909 = async (selectObject) => {
         const config = (selectObject)? selectObject.value : "apps";
         await loadScript("../../external/bzd_bdl+/diagram/library.output/library.umd.cjs");
         const bdls = [{
     "target": "esp32",
     "ios": {
-        "example.emitter": {
-            "send": {
-                "type": "source",
-                "connections": [
-                    "example.poller.receive"
-                ],
-                "uid": "example.emitter.send",
-                "symbol": "Integer"
-            }
-        },
         "example.poller": {
             "receive": {
                 "type": "sink",
@@ -1796,6 +1786,16 @@
                 ],
                 "uid": "example.poller.receive",
                 "symbol": "const Integer"
+            }
+        },
+        "example.emitter": {
+            "send": {
+                "type": "source",
+                "connections": [
+                    "example.poller.receive"
+                ],
+                "uid": "example.emitter.send",
+                "symbol": "Integer"
             }
         }
     },
@@ -2065,16 +2065,6 @@
 },{
     "target": "hpc",
     "ios": {
-        "example.emitter": {
-            "send": {
-                "type": "source",
-                "connections": [
-                    "example.poller.receive"
-                ],
-                "uid": "example.emitter.send",
-                "symbol": "Integer"
-            }
-        },
         "example.poller": {
             "receive": {
                 "type": "sink",
@@ -2083,6 +2073,16 @@
                 ],
                 "uid": "example.poller.receive",
                 "symbol": "const Integer"
+            }
+        },
+        "example.emitter": {
+            "send": {
+                "type": "source",
+                "connections": [
+                    "example.poller.receive"
+                ],
+                "uid": "example.emitter.send",
+                "symbol": "Integer"
             }
         }
     },
@@ -2334,20 +2334,20 @@
         }
     ]
 }];
-        if (redraw_17967591496633716023563366646936257.bdlToSvg === undefined) {
-            redraw_17967591496633716023563366646936257.bdlToSvg = new BdlToSvg(bdls);
+        if (redraw_1796932470576990106547717392235909.bdlToSvg === undefined) {
+            redraw_1796932470576990106547717392235909.bdlToSvg = new BdlToSvg(bdls);
         }
-        const svg = await redraw_17967591496633716023563366646936257.bdlToSvg.render(config == "all");
-        document.getElementById("diagram_17967591496633716023563366646936257").innerHTML = svg;
+        const svg = await redraw_1796932470576990106547717392235909.bdlToSvg.render(config == "all");
+        document.getElementById("diagram_1796932470576990106547717392235909").innerHTML = svg;
     };
-    window.onload = redraw_17967591496633716023563366646936257;
+    window.onload = redraw_1796932470576990106547717392235909;
 </script>
-<p><select onchange="redraw_17967591496633716023563366646936257(this)">
+<p><select onchange="redraw_1796932470576990106547717392235909(this)">
 <br />
 <option value="all">All</option></p>
 <option value="apps" selected>Apps</option>
 <p></select></p>
-<div id="diagram_17967591496633716023563366646936257">Diagram Loading...</div>
+<div id="diagram_1796932470576990106547717392235909">Diagram Loading...</div>
 
 
 
