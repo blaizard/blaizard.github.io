@@ -1827,20 +1827,20 @@
 <h1 id="jardinier2000">Jardinier2000</h1>
 <h2 id="software">Software</h2>
 <script>
-    const redraw_179727687968494940718374284966098 = async (selectObject) => {
+    const redraw_179762065146939409366221111597652 = async (selectObject) => {
         const config = (selectObject)? selectObject.value : "apps";
         await loadScript("../../external/bzd_bdl+/diagram/library.output/library.umd.cjs");
         const bdls = [{
     "target": "platform",
     "ios": {
-        "platform.board.ioLED": {
-            "out": {
+        "platform.board.pwm0": {
+            "duty": {
                 "type": "sink",
                 "connections": [
-                    "jardinier.led.led"
+                    "jardinier.lights.pwmDuty0"
                 ],
-                "uid": "platform.board.ioLED.out",
-                "symbol": "const bzd.io.digital.State"
+                "uid": "platform.board.pwm0.duty",
+                "symbol": "const Integer"
             }
         },
         "platform.board.pwm1": {
@@ -1877,26 +1877,6 @@
                 ],
                 "uid": "jardinier.controller.ledSate",
                 "symbol": "jardinier.LEDState"
-            }
-        },
-        "platform.board.ioWater": {
-            "out": {
-                "type": "sink",
-                "connections": [
-                    "jardinier.water.pump"
-                ],
-                "uid": "platform.board.ioWater.out",
-                "symbol": "const bzd.io.digital.State"
-            }
-        },
-        "platform.board.pwm0": {
-            "duty": {
-                "type": "sink",
-                "connections": [
-                    "jardinier.lights.pwmDuty0"
-                ],
-                "uid": "platform.board.pwm0.duty",
-                "symbol": "const Integer"
             }
         },
         "jardinier.water": {
@@ -1941,6 +1921,26 @@
                 ],
                 "uid": "jardinier.lights.state",
                 "symbol": "const jardinier.LightSate"
+            }
+        },
+        "platform.board.ioLED": {
+            "out": {
+                "type": "sink",
+                "connections": [
+                    "jardinier.led.led"
+                ],
+                "uid": "platform.board.ioLED.out",
+                "symbol": "const bzd.io.digital.State"
+            }
+        },
+        "platform.board.ioWater": {
+            "out": {
+                "type": "sink",
+                "connections": [
+                    "jardinier.water.pump"
+                ],
+                "uid": "platform.board.ioWater.out",
+                "symbol": "const bzd.io.digital.State"
             }
         },
         "jardinier.led": {
@@ -2654,20 +2654,20 @@
         }
     ]
 }];
-        if (redraw_179727687968494940718374284966098.bdlToSvg === undefined) {
-            redraw_179727687968494940718374284966098.bdlToSvg = new BdlToSvg(bdls);
+        if (redraw_179762065146939409366221111597652.bdlToSvg === undefined) {
+            redraw_179762065146939409366221111597652.bdlToSvg = new BdlToSvg(bdls);
         }
-        const svg = await redraw_179727687968494940718374284966098.bdlToSvg.render(config == "all");
-        document.getElementById("diagram_179727687968494940718374284966098").innerHTML = svg;
+        const svg = await redraw_179762065146939409366221111597652.bdlToSvg.render(config == "all");
+        document.getElementById("diagram_179762065146939409366221111597652").innerHTML = svg;
     };
-    window.onload = redraw_179727687968494940718374284966098;
+    window.onload = redraw_179762065146939409366221111597652;
 </script>
-<p><select onchange="redraw_179727687968494940718374284966098(this)">
+<p><select onchange="redraw_179762065146939409366221111597652(this)">
 <br />
 <option value="all">All</option></p>
 <option value="apps" selected>Apps</option>
 <p></select></p>
-<div id="diagram_179727687968494940718374284966098">Diagram Loading...</div>
+<div id="diagram_179762065146939409366221111597652">Diagram Loading...</div>
 
 <h3 id="program">Program</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>./tools/bazel<span class="w"> </span>run<span class="w"> </span>//apps/jardinier2000:jardinier2000.platform<span class="w"> </span>--config<span class="o">=</span>esp32s3<span class="w"> </span>--run_under<span class="o">=</span>@bzd_espressif//runner/esp32s3:uart<span class="w"> </span>--config<span class="o">=</span>prod
@@ -2677,6 +2677,8 @@
 <li>v0.1: a6dc53e17e0d28d296f038ecd4dc024c1fd0ac4c</li>
 <li>v0.2: 74176779d8ccca15caded8594085d71fdf246d6d</li>
 <li>v0.3: df0af719c6ed84ffad3405cfd515e991b74d881e</li>
+<li>v0.4:</li>
+<li>Mirrored silkscreen for SW buttons</li>
 </ul>
 <p>Visualize the hardware:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./tools/bazel<span class="w"> </span>run<span class="w"> </span>//apps/jardinier2000/hardware:jardinier2000.dev
