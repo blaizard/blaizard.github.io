@@ -43,16 +43,26 @@
 		enumerable: true
 	}) : target, mod));
 	var __toCommonJS = (mod) => __hasOwnProp$1.call(mod, "module.exports") ? mod["module.exports"] : __copyProps$1(__defProp$1({}, "__esModule", { value: true }), mod);
-	// ../../../../../execroot/_main/bazel-out/platform-A460A94D-fastbuild-ST-a709e5d1e9f9/bin/external/bzd_bdl+/diagram/library.install/node_modules/.store/@svgdotjs/svg.js@3.2.8/pkg/dist/svg.esm.js
+	var __requireESM = /* @__PURE__ */ (() => {
+		var cache = /* @__PURE__ */ new WeakMap();
+		return (mod) => {
+			var value = cache.get(mod);
+			if (value) return value;
+			value = __toCommonJS(mod);
+			cache.set(mod, value);
+			return value;
+		};
+	})();
+	// ../../../../../execroot/_main/bazel-out/platform-A460A94D-fastbuild-ST-a709e5d1e9f9/bin/external/bzd_bdl+/diagram/library.install/node_modules/.store/@svgdotjs/svg.js@3.2.11/pkg/dist/svg.esm.js
 	/*!
 	* @svgdotjs/svg.js - A lightweight library for manipulating and animating SVG.
-	* @version 3.2.8
+	* @version 3.2.11
 	* https://svgjs.dev/
 	*
 	* @copyright Wout Fierens <wout@mick-wout.com>
 	* @license MIT
 	*
-	* BUILT: 2026-08-04T07:47:41.000Z
+	* BUILT: 2026-12-17T16:23:15.000Z
 	*/
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
@@ -1075,12 +1085,11 @@
 	});
 	var numberAndUnit = /^([+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?)([a-z%]*)$/i;
 	var hex = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i;
-	var rgb = /rgb\((\d+),(\d+),(\d+)\)/;
+	var rgb = /^rgb\(\s*(\d+(?:\.\d+)?%?|\.\d+%?)[\s,]+(\d+(?:\.\d+)?%?|\.\d+%?)[\s,]+(\d+(?:\.\d+)?%?|\.\d+%?)\s*\)$/;
 	var reference = /^(#[^\s]+)$/;
 	var transforms = /\)\s*,?\s*/;
-	var whitespace = /\s/g;
 	var isHex = /^#[a-f0-9]{3}$|^#[a-f0-9]{6}$/i;
-	var isRgb = /^rgb\(/;
+	var isRgb = rgb;
 	var isBlank = /^(\s+)?$/;
 	var isNumber = /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i;
 	var isImage = /\.(jpg|jpeg|png|gif|svg)(\?[^=]+.*)?/i;
@@ -1377,8 +1386,7 @@
 				const values = getParameters(a, b);
 				Object.assign(this, values);
 			} else if (typeof a === "string") if (isRgb.test(a)) {
-				const noWhitespace = a.replace(whitespace, "");
-				const [_a, _b, _c] = rgb.exec(noWhitespace).slice(1, 4).map((v) => parseInt(v));
+				const [_a, _b, _c] = rgb.exec(a).slice(1, 4).map((v) => v.endsWith("%") ? parseFloat(v) * 255 / 100 : +v);
 				Object.assign(this, {
 					_a,
 					_b,
@@ -1428,9 +1436,13 @@
 		}
 		lab() {
 			const { x, y, z } = this.xyz();
-			const l = 116 * y - 16;
-			const a = 500 * (x - y);
-			const b = 200 * (y - z);
+			const f = (v) => v > .008856 ? Math.pow(v, 1 / 3) : 7.787 * v + 16 / 116;
+			const xL = f(x / .95047);
+			const yL = f(y / 1);
+			const zL = f(z / 1.08883);
+			const l = 116 * yL - 16;
+			const a = 500 * (xL - yL);
+			const b = 200 * (yL - zL);
 			return new Color(l, a, b, "lab");
 		}
 		lch() {
@@ -1528,12 +1540,9 @@
 			const rL = r > .04045 ? Math.pow((r + .055) / 1.055, 2.4) : r / 12.92;
 			const gL = g > .04045 ? Math.pow((g + .055) / 1.055, 2.4) : g / 12.92;
 			const bL = b > .04045 ? Math.pow((b + .055) / 1.055, 2.4) : b / 12.92;
-			const xU = (rL * .4124 + gL * .3576 + bL * .1805) / .95047;
-			const yU = (rL * .2126 + gL * .7152 + bL * .0722) / 1;
-			const zU = (rL * .0193 + gL * .1192 + bL * .9505) / 1.08883;
-			const x = xU > .008856 ? Math.pow(xU, 1 / 3) : 7.787 * xU + 16 / 116;
-			const y = yU > .008856 ? Math.pow(yU, 1 / 3) : 7.787 * yU + 16 / 116;
-			const z = zU > .008856 ? Math.pow(zU, 1 / 3) : 7.787 * zU + 16 / 116;
+			const x = rL * .4124 + gL * .3576 + bL * .1805;
+			const y = rL * .2126 + gL * .7152 + bL * .0722;
+			const z = rL * .0193 + gL * .1192 + bL * .9505;
 			return new Color(x, y, z, "xyz");
 		}
 		_clamped() {
@@ -4104,10 +4113,10 @@
 			this._last = null;
 		}
 		first() {
-			return this._first && this._first.value;
+			return this._first;
 		}
 		last() {
-			return this._last && this._last.value;
+			return this._last;
 		}
 		push(value) {
 			const item = typeof value.next !== "undefined" ? value : {
@@ -4139,8 +4148,17 @@
 			this._first = remove.next;
 			if (this._first) this._first.prev = null;
 			this._last = this._first ? this._last : null;
-			return remove.value;
+			remove.next = null;
+			return remove;
 		}
+	};
+	var timeoutsEnd = {
+		prev: null,
+		next: null
+	};
+	var framesEnd = {
+		prev: null,
+		next: null
 	};
 	var Animator = {
 		nextDraw: null,
@@ -4180,18 +4198,17 @@
 		_draw(now) {
 			try {
 				let nextTimeout = null;
-				const lastTimeout = Animator.timeouts.last();
-				while (nextTimeout = Animator.timeouts.shift()) {
-					if (now >= nextTimeout.time) nextTimeout.run();
-					else Animator.timeouts.push(nextTimeout);
-					if (nextTimeout === lastTimeout) break;
-				}
+				Animator.timeouts.push(timeoutsEnd);
+				while ((nextTimeout = Animator.timeouts.shift()) !== timeoutsEnd) if (now >= nextTimeout.value.time) nextTimeout.value.run();
+				else Animator.timeouts.push(nextTimeout);
 				let nextFrame = null;
-				const lastFrame = Animator.frames.last();
-				while (nextFrame !== lastFrame && (nextFrame = Animator.frames.shift())) nextFrame.run(now);
+				Animator.frames.push(framesEnd);
+				while ((nextFrame = Animator.frames.shift()) !== framesEnd) nextFrame.value.run(now);
 				let nextImmediate = null;
-				while (nextImmediate = Animator.immediates.shift()) nextImmediate();
+				while (nextImmediate = Animator.immediates.shift()) nextImmediate.value();
 			} finally {
+				Animator.timeouts.remove(timeoutsEnd);
+				Animator.frames.remove(framesEnd);
 				Animator.nextDraw = Animator.timeouts.first() || Animator.frames.first() || Animator.immediates.first() ? globals.window.requestAnimationFrame(Animator._draw) : null;
 			}
 		}
@@ -63167,8 +63184,8 @@
 						if (RD(Gxd(b, nmd), 280) == (mqd(), jqd) || RD(Gxd(b, nmd), 280) == lqd) for (s = new dMd((!b.a && (b.a = new C5d(J4, b, 10, 11)), b.a)); s.e != s.i.gc();) {
 							r = RD(bMd(s), 27);
 							J = RD(Gxd(r, Tld), 143);
-							if ((!r.a && (r.a = new C5d(J4, r, 10, 11)), r.a).i > 0 && (ltd(J.f), false));
-							else if (Gxd(r, smd) != null) {
+							(!r.a && (r.a = new C5d(J4, r, 10, 11)), r.a).i > 0 && ltd(J.f);
+							if (Gxd(r, smd) != null) {
 								h = RD(Gxd(r, smd), 347);
 								W = h.Tg(r);
 								zyd(r, $wnd.Math.max(r.g, W.a), $wnd.Math.max(r.f, W.b));
@@ -96539,7 +96556,7 @@
 				} catch (e) {}
 				if (options.workerUrl) {
 					if (workerThreadsExist) {
-						var Worker = (init_browser(), __toCommonJS(browser_exports));
+						var Worker = (init_browser(), __requireESM(browser_exports));
 						optionsClone.workerFactory = function(url) {
 							return new Worker(url);
 						};
